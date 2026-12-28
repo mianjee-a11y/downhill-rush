@@ -1,0 +1,16 @@
+{
+ "name": "MNG Gaming · Downhill Rush",
+ "short_name": "MNG Rush",
+ "description": "Ride three downhill courses, collect gold rings and challenge your best distance offline.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "theme_color": "#0a1725",
+ "background_color": "#0a1725",
+ "icons": [
+  {"src":"mng192.png","sizes":"192x192","type":"image/png"},
+  {"src":"mng512.png","sizes":"512x512","type":"image/png"}
+ ]
+}
