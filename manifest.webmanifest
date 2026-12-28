@@ -1,7 +1,7 @@
 {
  "name": "MNG Gaming · Downhill Rush",
  "short_name": "MNG Rush",
- "description": "One life. Take on 14 tight gaps, steer through gold rings and beat your best downhill run.",
+ "description": "Choose Normal with three lives or Hard with one. Dodge barriers, steer through gold rings and beat your best downhill run.",
  "id": "./",
  "start_url": "./",
  "scope": "./",
