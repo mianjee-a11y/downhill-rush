@@ -1,5 +1,5 @@
 // Cache only this game's public bundle. Never cache score API responses.
-const cacheName='mng-downhill-v8-1'
+const cacheName='mng-downhill-v9-1'
 const base=new URL('./',self.location.href)
 const home=base.href
 const assets=['manifest.webmanifest','mng192.png','mng512.png'].map(name=>home+name)
