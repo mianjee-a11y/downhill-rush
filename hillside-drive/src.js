@@ -109,6 +109,21 @@ function house(x,z,main=false){
   box(g,xx,.35,d/2+1,1.5,.65,.8,dark);
   for(let j=-1;j<=1;j++)ball(g,xx+j*.42,.95,d/2+1,.32,.58,.32,mat(0x36543d));
  }
+ // Built-in kitchen, appliances and framed art.
+ box(g,4,1,-4.7,4,1.9,1.15,mat(0x3b3b38));
+ box(g,4,2,-4.7,4.1,.12,1.2,mat(0xb3ada1,.36));
+ for(let x of [2.65,3.55,4.45,5.35]){
+  box(g,x,1.05,-4.09,.82,1.55,.04,mat(0x68635a));
+  box(g,x+.27,1.12,-4.05,.035,.4,.045,metal);
+ }
+ box(g,6.2,1.65,-4.5,1.15,3.25,1.2,mat(0x626b70,.26,.5));
+ box(g,0,2.4,-5.28,2.8,1.65,.1,dark);
+ box(g,0,2.4,-5.19,2.56,1.42,.035,mat(0x708b88,.7));
+ box(g,0,2.4,-5.16,.04,1.42,.03,dark);
+ box(g,0,2.4,-5.16,2.56,.04,.03,dark);
+ box(g,-4,1.72,1,3.1,.12,.7,wood);
+ for(let x of [-5.2,-2.8])cyl(g,x,.84,1,.055,.055,1.65,metal);
+ for(let x of [-5,-3]){box(g,x,.5,2,.7,.1,.7,mat(0x51443b));for(let dx of [-.27,.27])for(let dz of [-.27,.27])box(g,x+dx,.25,2+dz,.05,.5,.05,metal)}
  // Interior ceiling lights, rug and shelving.
  box(g,-2,.335,.4,4,.025,3,mat(0x675a50));
  for(let xx of [-4,0,4])box(g,xx,4.13,0,1.1,.04,.28,warm);
@@ -119,6 +134,9 @@ function house(x,z,main=false){
  box(g,-4,2,-d/2+.2,3,1.7,.06,glass);
  let l=new T.PointLight(0xffc387,90,15);l.position.set(x,y+3.5,z);scene.add(l);
  box(g,0,.1,d/2+2,5,.22,4,concrete);
+ for(let xx of [-2.8,2.8]){box(g,xx,.58,d/2+2,.1,1.1,4,metal);box(g,xx,1.15,d/2+2,.1,.08,4,metal)}
+ for(let zz=0;zz<4;zz+=.55)box(g,0,.23,d/2+zz,4.6,.025,.035,mat(0x74736e));
+
  }else block(x,z,w/2+.5,d/2+.5);
  return {x,y,z,w,d}
 }
@@ -135,6 +153,19 @@ for(let i=0;i<620;i++){let x=(rand()-.5)*530,z=(rand()-.65)*510;if(roadDist(x,z)
   let a=j*2.094+rand()*.4,o=mesh(new T.IcosahedronGeometry(1,1),mat(leaf));
   o.position.set(x+Math.cos(a)*h*.13,y+h*(.67+j*.085),z+Math.sin(a)*h*.13);
   o.scale.set(h*.29,h*.37,h*.29);
+ }
+}
+// Palm-lined residential garden.
+for(let i=0;i<22;i++){
+ let x=(rand()-.5)*105,z=rand()*110-72;
+ if(roadDist(x,z)<13||Math.hypot(x+13,z-23)<20||obstacles.some(b=>Math.abs(x-b.x)<b.rx+3&&Math.abs(z-b.z)<b.rz+3))continue;
+ let y=height(x,z),h=6+rand()*4;
+ let trunk=cyl(scene,x,y+h/2,z,.13,.32,h,mat(0x655749),9);
+ trunk.rotation.z=(rand()-.5)*.12;
+ for(let k=0;k<8;k++){
+  let a=k*Math.PI/4,leaf=mesh(new T.ConeGeometry(.38,4,5),mat(k%2?0x364b35:0x42573b));
+  leaf.position.set(x+Math.cos(a)*1.15,y+h-.2,z+Math.sin(a)*1.15);
+  leaf.quaternion.setFromUnitVectors(V(0,1,0),V(Math.cos(a),.32,Math.sin(a)).normalize());
  }
 }
 // Distant skyline and lit windows.
